@@ -111,19 +111,19 @@
                         var extension = mediaUrl.split('.').pop();
                         if (['jpg', 'jpeg', 'png', 'gif'].includes(extension))
                         {
-                            return '<div class="discussion-message-media"><a href="' + mediaUrl + '" target="_blank"><img src="' + mediaUrl + '"/></a></div>';
+                            return '<div class="discussion-message-media"><a href="' + HTTP_PWD + '/' +mediaUrl + '" target="_blank"><img src="' + HTTP_PWD + '/' + mediaUrl + '"/></a></div>';
                         }
                         else if (['webm', 'ogv', 'mp4'].includes(extension))
                         {
-                            return '<video controls class="discussion-message-media"><source src="' + mediaUrl + '"/></video>';
+                            return '<video controls class="discussion-message-media"><source src="' + HTTP_PWD + '/' + mediaUrl + '"/></video>';
                         }
                         else if (['wav', 'ogg', 'mp3'].includes(extension))
                         {
-                            return '<audio controls class="discussion-message-media"><source src="' + mediaUrl + '"/></audio>';
+                            return '<audio controls class="discussion-message-media"><source src="' + HTTP_PWD + '/' + mediaUrl + '"/></audio>';
                         }
                         else
                         {
-                            return '<div class="discussion-message-media"><a href="' + mediaUrl + '" target="_blank">Voir le fichier ' + (Number(index) + 1) + '</a></div>';
+                            return '<div class="discussion-message-media"><a href="' + HTTP_PWD + '/' + mediaUrl + '" target="_blank">Voir le fichier ' + (Number(index) + 1) + '</a></div>';
                         }
                     });
                     var medias_html = '<div class="discussion-message-medias">' + medias.join('') + '</div>';
