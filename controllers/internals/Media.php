@@ -46,7 +46,7 @@ class Media extends StandardController
         $new_file_path = $user_path . '/' . $new_file_name;
         $new_file_relpath = $id_user . '/' . $new_file_name;
 
-        if (!file_put_contents($new_file_path, 'a'))
+        if (file_put_contents($new_file_path, 'a') === false)
         {
             throw new \Exception('Cannot write file ' . $new_file_path);
         }

@@ -429,8 +429,7 @@ namespace controllers\publics;
                     }
                     catch (\Exception $e)
                     {
-                        \FlashMessage\FlashMessage::push('danger', 'Impossible d\'upload et d\'enregistrer le fichier ' . $file['name'] . ':' . $e->getMessage());
-                        error_log('Impossible d\'upload et d\'enregistrer le fichier ' . $file['name'] . ':' . $e->getMessage());
+                        \FlashMessage\FlashMessage::push('danger', 'Impossible d\'upload et d\'enregistrer le fichier ' . $file['name'] . ' : ' . $e->getMessage());
                         
                         return $this->redirect(\descartes\Router::url('Scheduled', 'add'));
                     }
